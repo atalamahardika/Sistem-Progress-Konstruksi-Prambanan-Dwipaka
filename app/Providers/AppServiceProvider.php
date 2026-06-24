@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Project;
+use App\Observers\ProjectObserver;
+use App\Models\ProjectPhoto;
+use App\Observers\ProjectPhotoObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Project::observe(ProjectObserver::class);
+        ProjectPhoto::observe(ProjectPhotoObserver::class);
     }
 }
