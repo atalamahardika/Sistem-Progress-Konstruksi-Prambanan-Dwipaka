@@ -25,9 +25,8 @@ class Project extends Model
         return $this->hasMany(WeeklyReport::class);
     }
 
-    // Memudahkan ambil semua foto proyek melalui relasi bangunan
     public function projectPhotos()
     {
-        return $this->hasManyThrough(ProjectPhoto::class, Building::class);
+        return $this->hasMany(ProjectPhoto::class);
     }
 }
