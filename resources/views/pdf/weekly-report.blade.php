@@ -195,8 +195,8 @@
 
     @foreach($report->details as $detail)
         <main>
-            <h2 class="text-center">
-                PEKERJAAN {{ strtoupper($report->project->name ?? 'PEMBANGUNAN YTP 886 TULUNGAGUNG') }}
+            <h2 style="text-align: center; width: 100%; margin-bottom: 20px; text-transform: uppercase;">
+                PEKERJAAN <br>{{ strtoupper($report->project->name ?? 'PEMBANGUNAN YTP 886 TULUNGAGUNG') }}
             </h2>
             <table class="grid-table" style="table-layout: fixed; width: 100%; border-collapse: collapse;">
                 <tr>

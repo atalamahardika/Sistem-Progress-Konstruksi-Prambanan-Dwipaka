@@ -122,6 +122,9 @@ class WeeklyReportsRelationManager extends RelationManager
                     // HANYA BISA DIEDIT JIKA STATUS DRAFT ATAU REVISI PM
                     ->visible(fn(Model $record) => auth()->user()->hasAnyRole(['super_admin', 'admin_lapangan']) && in_array($record->status, ['Draft', 'Revisi PM'])),
                 DeleteAction::make()
+                    ->modalHeading(fn(Model $record): string => 'Hapus Laporan Mingguan ke-' . $record->week_number)
+                    ->modalDescription('Apakah Anda yakin ingin menghapus laporan ini? Tindakan ini tidak dapat dibatalkan.')
+                    ->modalSubmitActionLabel('Hapus')
                     ->visible(fn(Model $record) => auth()->user()->hasAnyRole(['super_admin', 'admin_lapangan']) && in_array($record->status, ['Draft', 'Revisi PM'])),
                 Action::make('submit_to_pm')
                     ->label('Serahkan ke PM')
