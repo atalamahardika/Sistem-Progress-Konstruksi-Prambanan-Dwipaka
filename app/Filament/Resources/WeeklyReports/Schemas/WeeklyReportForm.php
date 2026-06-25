@@ -31,11 +31,11 @@ class WeeklyReportForm
                     ->url(),
                 Select::make('status')
                     ->options([
-            'Draft' => 'Draft',
-            'Pending PM' => 'Pending p m',
-            'Revisi PM' => 'Revisi p m',
-            'Approved' => 'Approved',
-        ])
+                        'Draft' => 'Draft',
+                        'Pending PM' => 'Pending PM',
+                        'Revisi PM' => 'Revisi PM',
+                        'Approved' => 'Approved',
+                    ])
                     ->default('Draft')
                     ->required(),
                 Textarea::make('pm_notes')

@@ -2,36 +2,33 @@
 
 namespace App\Filament\Resources\Projects;
 
-use Filament\Schemas\Components\Grid;
-use Illuminate\Database\Eloquent\Attributes\Visible;
-use Illuminate\Database\Eloquent\Builder;
-use App\Filament\Resources\Projects\RelationManagers\DocumentationsRelationManager;
-use App\Filament\Resources\Projects\RelationManagers\BuildingsRelationManager;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\ImageEntry;
-use Filament\Schemas\Components\Section;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
 use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Filament\Resources\Projects\Pages\ViewProject;
-use App\Filament\Resources\Projects\Schemas\ProjectForm;
-use App\Filament\Resources\Projects\Schemas\ProjectInfolist;
-use App\Filament\Resources\Projects\Tables\ProjectsTable;
+use App\Filament\Resources\Projects\RelationManagers\BuildingsRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\DocumentationsRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\WeeklyReportsRelationManager;
 use App\Models\Project;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\ImageEntry;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProjectResource extends Resource
 {
@@ -161,7 +158,7 @@ class ProjectResource extends Resource
 
                         Section::make('Durasi & Status')
                             ->columns(3)
-                            // Jika Super Admin, pakai 1 kolom grid (berbagi ruang). 
+                            // Jika Super Admin, pakai 1 kolom grid (berbagi ruang).
                             // Jika bukan, penuhi seluruh lebar layar (columnSpanFull).
                             ->columnSpan($isSuperAdmin ? 1 : 2)
                             ->schema([
@@ -175,7 +172,7 @@ class ProjectResource extends Resource
                                 TextEntry::make('status')
                                     ->label('Status Proyek')
                                     ->badge()
-                                    ->color(fn(string $state): string => match ($state) {
+                                    ->color(fn (string $state): string => match ($state) {
                                         'Active' => 'success',
                                         'Completed' => 'gray',
                                         default => 'primary',
@@ -185,19 +182,19 @@ class ProjectResource extends Resource
                         Section::make('Tim Proyek (Assign Users)')
                             ->columns(1)
                             // Jika BUKAN Super Admin, sembunyikan section ini
-                            ->hidden(!$isSuperAdmin)
+                            ->hidden(! $isSuperAdmin)
                             ->columnSpan(1) // Ambil sisa 1 kolom grid jika tampil
                             ->schema([
                                 TextEntry::make('users')
                                     ->label('Anggota Tim Terlibat')
                                     // Menampilkan badge daftar nama agar lebih rapi
                                     ->badge()
-                                    ->getStateUsing(fn(Project $record) => $record->users->pluck('name')),
+                                    ->getStateUsing(fn (Project $record) => $record->users->pluck('name')),
                             ]),
                     ]), // Akhir dari Grid pembungkus
 
                 Section::make('Pihak Terlibat & Logo')
-                    ->hidden(!$isSuperAdmin) // Hanya tampil untuk Super Admin
+                    ->hidden(! $isSuperAdmin) // Hanya tampil untuk Super Admin
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
@@ -247,7 +244,7 @@ class ProjectResource extends Resource
                     ->sortable(),
                 TextColumn::make('status')
                     ->badge()
-                    ->color(fn(string $state): string => match ($state) {
+                    ->color(fn (string $state): string => match ($state) {
                         'Active' => 'success',
                         'Completed' => 'gray',
                     }),
@@ -271,6 +268,7 @@ class ProjectResource extends Resource
         return [
             BuildingsRelationManager::class,
             DocumentationsRelationManager::class,
+            WeeklyReportsRelationManager::class,
         ];
     }
 
@@ -291,7 +289,7 @@ class ProjectResource extends Resource
         $user = auth()->user();
 
         // Jika BUKAN Super Admin, filter data berdasarkan assignment di pivot table
-        if (!$user->hasRole('super_admin')) {
+        if (! $user->hasRole('super_admin')) {
             $query->whereHas('users', function (Builder $q) use ($user) {
                 $q->where('users.id', $user->id);
             });

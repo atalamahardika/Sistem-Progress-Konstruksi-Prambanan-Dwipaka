@@ -16,4 +16,14 @@ class EditWeeklyReport extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    public function getBreadcrumbs(): array
+    {
+        return []; 
+    }
+
+    public function getTitle(): string
+    {
+        return 'Ubah Laporan Mingguan ke-' . $this->record->week_number;
+    }
 }

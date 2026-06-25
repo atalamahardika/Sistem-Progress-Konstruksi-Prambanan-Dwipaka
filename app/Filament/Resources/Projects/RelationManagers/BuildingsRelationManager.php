@@ -74,7 +74,7 @@ class BuildingsRelationManager extends RelationManager
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
-        // Tab ini akan muncul asalkan user yang login BUKAN Admin Lapangan
+        // Tab ini akan muncul asalkan user yang login memiliki role super_admin. Jika bukan, tab ini tidak akan muncul.
         return auth()->user()->hasRole('super_admin');
     }
 
